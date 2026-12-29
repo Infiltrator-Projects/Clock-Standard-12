@@ -1,40 +1,11 @@
-# Standard 12-Hour Clock — source copy record
+# Source record
 
-This repository now contains its own implementation of provider `standard-12`, its required supporting C code and headers, a one-provider build, and copy-regression fixtures.
+The C++20 implementation supersedes the C provider at [version 1.0.13](https://github.com/Infiltrator-Projects/Clock-Standard-12/tree/78c1788581126e1d3f2eae76615d14997c9da4c1). It preserves the resource identity, ELF version, canonical paths, time units and callback signatures. Both historical JSON fixture families and their executable argument files are retained unchanged.
 
-## Origin and scope
+The [original extraction record](https://github.com/Infiltrator-Projects/Clock-Standard-12/blob/78c1788581126e1d3f2eae76615d14997c9da4c1/SOURCE.md) describes the 1.19.78 extraction in 2026. Current builds use the unchanged [Common 1.19.98 submodule](https://github.com/Infiltrator-Projects/Libraries/tree/d86d4861c71677421f9e2ce2eb9899d02f3164ed). The public headers and civil-day helper are build inputs. The clock owns its wording and scheduling.
 
-- **Source:** [Libraries/Common 1.19.78](https://github.com/Infiltrator-Projects/Libraries/tree/8d60662114e3052380f6f88ad3cacd9732ae7131).
-- **Source revision:** `8d60662114e3052380f6f88ad3cacd9732ae7131`.
-- **Original entry:** `resources/temporal/src/clocks/conventional-clock.c`.
-- **Local entry:** `src/provider.c`.
-- **Output:** `Standard 12-Hour Clock.so`.
-- **Native resource path:** `/System/Resources/Clocks/Standard 12-Hour Clock.so`.
-- **Original Common code:** retained unchanged. The original extraction was a copy, not a removal. Independent packaging now transfers only this installed module through dpkg; Common source remains retained.
+[Source inventory](SOURCE-MANIFEST.json) · [Provider and test hashes](docs/PROVIDER.sha256) · [Shared release input hashes](docs/RELEASE.sha256)
 
-Combined source files were selected for this provider and split by keeping its existing operations, data and required helper definitions. Inactive provider branches and unreachable definitions were removed. Shared arithmetic, formatting, localization and runtime-bridge helpers are intentionally copied into every repository that needs them. The local build uses only this repository's source and platform dependencies; it does not fetch or link a Common checkout/archive.
+The period reference data comes from a capture of 191 available locale names on Debian 13, glibc 2.41. The terms were read as wide characters and recorded in UTF-8. Empty and whitespace-only terms use AM/PM. Japanese and Chinese placement follows the documented provider rules. Runtime builds never fetch or regenerate this data.
 
-Public Common ABI headers retain compatibility declarations. Those declarations do not install or implement the other providers. The built module exports only its metadata entry and its `clock` operation-table entry. Existing notices and the original GPL license are retained.
-
-`SOURCE-MANIFEST.json` records original paths, original/copy hashes, selected definitions and the build configuration. Its hashes identify this initial extraction; later local edits legitimately change the copied hashes.
-
-## Build and check
-
-Use a C11 compiler, GNU Make, Python 3 and pkg-config. Development packages required by this copy: no GLib or ICU development dependency.
-
-```sh
-make
-make check
-```
-
-The build directly creates `build/Standard 12-Hour Clock.so`. ICU-backed providers retain the copied runtime ABI bridge and use the host's ICU/CLDR data. Independent release and installation tools are now copied into this repository; see `docs/PACKAGING.md`.
-
-## Recorded checks
-
-- Independent build with strict C11 warnings treated as errors.
-- Metadata, stable ID, canonical name, callback ABI and export checks.
-- **608** observations matched the original Common-built provider, including applicable conversion, formatting, navigation, timing and invalid-input cases.
-- **84** provider-specific regression fixtures are retained under `tests/`.
-- Common's existing calendar and clock module suites passed against the complete set of 54 independently built copies: **6 calendar tests and 16 clock tests**.
-
-See `VALIDATION-RESULTS.json` for the tested host and exact source revision. This verifies the copy against the existing implementation; it is not an additional historical-fidelity audit or a cross-platform release qualification.
+The illustrated PDF is a reviewed release input. Its companion [guide record](docs/GUIDE.json) describes the content. Update the guide and record together. After reviewing intentional changes to source or fixtures, run `bash tools/refresh-inputs.sh`, examine the diff and rerun `make check`. The release verifies both manifests. The version and source revision in the Debian control data identify the build.

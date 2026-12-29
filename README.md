@@ -1,59 +1,41 @@
 # Standard 12-Hour Clock
 
-**InfiltratorOS clock resource** · **Stable ID:** `standard-12` · **Module:** `Standard 12-Hour Clock.so`
+An InfiltratorOS clock resource for explicit 12-hour local civil time. The application supplies the instant and UTC offset. The module formats a reading and calculates when that reading will change.
 
-Explicit locale-sensitive 12-hour conventional civil-clock formatting over the representable instant domain.
+| | |
+| --- | --- |
+| Stable ID | `standard-12` |
+| ABI | Common clock provider v1, two C entry points |
+| Implementation | C++20, fixed storage, integer time arithmetic |
+| Installed module | `/System/Resources/Clocks/Standard 12-Hour Clock.so` |
+| Installed guide | `/System/Resources/Documentation/Clock-Standard-12.pdf` |
 
-**Historical scope/accuracy:** Uses modern UTC-offset civil time, not reconstructed historical local clock standards.
+At local 18:45:09 the English reading is **6:45:09 PM**, or **6:45 PM** when seconds are hidden. Japanese reads **午後6:45:09**. Midnight is **12:00 AM** and noon is **12:00 PM**. The generic OS-following setting `standard` remains separate.
 
-**Intended installation:** `/System/Resources/Clocks/Standard 12-Hour Clock.so` (case-sensitive)
+[Illustrated guide](docs/GUIDE.pdf) · [Comparison with 1.0.13](docs/COMPARISON.md) · [Engineering index](docs/README.md)
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
+## Runtime
 
-## Status
+The installed module has no dynamic library dependencies or imported symbols. It reads no locale files, starts no threads, allocates no heap storage and requires no coordinates or network access. It runs inside a compatible application. Its built-in period catalogue is versioned with the source. Unrecognised languages receive AM/PM.
 
-**Independent source, native installation and releases.** This repository contains the implementation of `standard-12`, the supporting code it needs, a one-provider `Makefile` and focused regression fixtures. The initial extraction was based on Common 1.19.78; current builds link the authoritative Common submodule pinned by the Makefile.
+## Build and check
 
-Run `make` to produce `build/Standard 12-Hour Clock.so` and `make check` to run this provider's checks. The Makefile builds the pinned Common static archive from the `common` submodule. Initialise it with `git submodule update --init -- common` (or allow `make` to initialise it automatically). Independent releases now provide a portable amd64 Debian package, a lightweight hardware-native network installer; GitHub supplies the automatic tag source ZIP. The original Common source is retained.
+Use Linux, GNU Make, Bash, matching GCC and G++ with C++20 and LTO support, Git, binutils and standard Debian build tools. Common 1.19.98 is a **build input** pinned by the submodule. The provider links the civil time helper statically. Test executables run in the host development environment.
 
-See [source provenance and build details](SOURCE.md), [source manifest](SOURCE-MANIFEST.json) and [recorded validation](VALIDATION-RESULTS.json).
+```sh
+git submodule update --init --depth 1 -- common
+make -j4 check
+make -j4 sanitise
+```
 
-## Documentation
+The default target produces `build/Standard 12-Hour Clock.so`. Both `make check` and `make verify` run the original 164 fixtures, the civil clock comparison, period catalogue tests, error checks, concurrency checks and ELF inspection. [Reproduce the checks](docs/VALIDATION.md).
 
-- [Model and evidence](docs/MODEL.md)
-- [Architecture and ownership](docs/ARCHITECTURE.md)
-- [Validation requirements](docs/VALIDATION.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Documentation index](docs/README.md)
+## Packages
 
-## Existing authoritative sources
+Build from a clean committed tree. `make deb` builds portable amd64. `make native-deb` builds for this CPU using measured two-pass PGO. `make release` requires an empty `dist/` and produces the portable Debian package and a source-fetching native installer. No make target installs into the host system.
 
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
+The installer checks the exact provider and Common revisions before building. Use `--build-only --output DIRECTORY` to produce and check a local package without installing it. [Build profiles and installation](docs/PACKAGING.md).
 
-## Independent forensic audit
+## Licence
 
-See [audit findings](docs/FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
-
-## Release and installation
-
-Run `make release` to qualify and create exactly two uploaded assets in `dist/`: a portable amd64 `.deb` and a text-only `-native-installer.run`. Linux releases are built and installed by GitHub Actions before publication.
-
-Run the downloaded `.run --profile aggressive` as an ordinary user. It provisions missing build prerequisites, compiles for the local CPU with `-O3`, LTO and measured two-pass PGO, checks the final module, then installs a native Debian package through sudo. InfiltratorOS invokes `--profile aggressive --system-package-mode` from its serialized installation worker. `--build-only --output DIRECTORY` qualifies a native package without installing it.
-
-Each package owns only this provider and its passive documentation. Its `Replaces` declaration transfers this module from `infiltrator-calendar-resources` on existing machines; other modules and Common source remain intact. Native package versions use `+native1` so a same-version generic package does not replace a local optimized build. See [packaging details](docs/PACKAGING.md).
-
-## Two installed files
-
-This clock installs one .so in /System/Resources/Clocks/ and one illustrated
-public PDF in /System/Resources/Documentation/Clock-Standard-12.pdf.
-Engineering documentation is GitHub-only and native provenance is in dpkg.
-
-The native RUN downloads the exact provider commit and pinned Common submodule, verifies their identities and builds locally. No source or binary payload is embedded.
-
-## User manual
-
-The installed PDF is generated from [docs/GUIDE.json](docs/GUIDE.json) using the pinned Common renderer.
+GPL-3.0-or-later. See [LICENSE](LICENSE).

@@ -1,35 +1,124 @@
 {
-  "source_revision": "8d60662114e3052380f6f88ad3cacd9732ae7131",
-  "source_version": "1.19.78",
-  "date": "2026-10-27",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
-  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
-  "independent_source_build": true,
-  "strict_c11_warnings_as_errors": true,
-  "common_checkout_or_archive_required_by_build": false,
-  "comparison": {
-    "repository": "Clock-Standard-12",
-    "compared_observations": 608,
-    "retained_fixtures": 84,
-    "exports": [
-      "infiltratr_temporal_clock_provider_v1",
-      "infiltratr_temporal_resource_metadata_v1"
-    ],
-    "abi_identical": true,
-    "behaviour_identical": true
+  "date": "2026-12-29",
+  "provider": "standard-12",
+  "version": "1.0.14",
+  "baseline": "78c1788581126e1d3f2eae76615d14997c9da4c1",
+  "common": "d86d4861c71677421f9e2ce2eb9899d02f3164ed",
+  "environment": "Debian 13, x86-64, Xeon Platinum 8573C, GCC 14.2, glibc 2.41",
+  "results_per_new_module": {
+    "historical_fixtures": 164,
+    "formats": 346536,
+    "delays": 173268,
+    "preserved_short_buffers": 396,
+    "concurrent_calls": 80000,
+    "tested_locale_names": 191,
+    "locale_readings": 1528,
+    "failures": 0,
+    "needed_libraries": [],
+    "undefined_dynamic_symbols": []
   },
-  "original_module_suites_against_copied_binaries": [
-    {
-      "suite": "test-calendars",
-      "exit": 0,
-      "passed_tests": 6
-    },
-    {
-      "suite": "test-clocks",
-      "exit": 0,
-      "passed_tests": 16
+  "scope": "Locally compiled package payloads. Single UID mapping for isolated dpkg trials. ASan and UBSan passed with leak detection disabled locally. No desktop test.",
+  "benchmark": {
+    "rounds": 9,
+    "calls_per_round": 200000,
+    "warmup": 10000,
+    "units": "ns per callback via Common, medians and range",
+    "cpu_affinity": 2,
+    "profiles": {
+      "portable": {
+        "base_module_bytes": 14304,
+        "module_bytes": 13504,
+        "trial_module_sha256": "6fde69212d9c7504ad883f5bc73ebca1e3762745b55b3b01b8a24f9f50872d7b",
+        "samples": [
+          {
+            "case": "format-default",
+            "base_ns": 243.04,
+            "new_ns": 74.97,
+            "speedup": 3.24,
+            "base_min": 222.24,
+            "base_max": 474.19,
+            "new_min": 62.04,
+            "new_max": 85.49
+          },
+          {
+            "case": "format-en_AU",
+            "base_ns": 12748.87,
+            "new_ns": 81.26,
+            "speedup": 156.89,
+            "base_min": 11594.62,
+            "base_max": 14351.46,
+            "new_min": 74.18,
+            "new_max": 107.99
+          },
+          {
+            "case": "format-ja",
+            "base_ns": 265.64,
+            "new_ns": 96.29,
+            "speedup": 2.76,
+            "base_min": 233.48,
+            "base_max": 362.28,
+            "new_min": 78.38,
+            "new_max": 137.62
+          },
+          {
+            "case": "next-tick",
+            "base_ns": 7.85,
+            "new_ns": 6.27,
+            "speedup": 1.25,
+            "base_min": 7.21,
+            "base_max": 10.24,
+            "new_min": 5.98,
+            "new_max": 7.63
+          }
+        ]
+      },
+      "aggressive": {
+        "base_module_bytes": 14304,
+        "module_bytes": 13504,
+        "trial_module_sha256": "ca9ad4bb82dd71f2c91cfa3e21b1d766449b759c0b50649c0ae441ca6aae790b",
+        "samples": [
+          {
+            "case": "format-default",
+            "base_ns": 213.2,
+            "new_ns": 66.1,
+            "speedup": 3.23,
+            "base_min": 198.6,
+            "base_max": 240.51,
+            "new_min": 63.68,
+            "new_max": 152.65
+          },
+          {
+            "case": "format-en_AU",
+            "base_ns": 12188.87,
+            "new_ns": 70.77,
+            "speedup": 172.23,
+            "base_min": 11538.14,
+            "base_max": 13818.88,
+            "new_min": 66.52,
+            "new_max": 92.55
+          },
+          {
+            "case": "format-ja",
+            "base_ns": 210.61,
+            "new_ns": 76.94,
+            "speedup": 2.74,
+            "base_min": 203.73,
+            "base_max": 255.15,
+            "new_min": 70.76,
+            "new_max": 84.47
+          },
+          {
+            "case": "next-tick",
+            "base_ns": 8.09,
+            "new_ns": 6.99,
+            "speedup": 1.16,
+            "base_min": 6.67,
+            "base_max": 17.75,
+            "new_min": 5.91,
+            "new_max": 10.23
+          }
+        ]
+      }
     }
-  ],
-  "common_modified": false,
-  "limitation": "These checks qualify the source copy on the recorded Linux host. No new historical audit, cross-platform release, installer, package handover, or release artifact is claimed."
+  }
 }

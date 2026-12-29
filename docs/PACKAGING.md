@@ -1,18 +1,26 @@
-# Standard 12-Hour Clock packaging
+# Packaging and installation
 
-Version: `VERSION`. Package: `infiltrator-clock-standard-12`.
+The package `infiltrator-clock-standard-12` owns exactly two files.
 
-`make release` creates two uploaded assets: a portable amd64 Debian package and a small text-only native network installer (`-native-installer.run`). GitHub supplies its automatic source ZIP separately. The installer fetches the exact provider revision and its pinned Common submodule, verifies their identities, builds locally and installs a native package; it embeds neither source archives nor binary payloads.
+- `/System/Resources/Clocks/Standard 12-Hour Clock.so`
+- `/System/Resources/Documentation/Clock-Standard-12.pdf`
 
-The aggressive installer compiles twice with GCC: instrumentation and actual provider-ABI training, then `-O3`, the compiler's local CPU target, LTO and measured PGO. Missing profile data is a build failure. Copy-regression and model-accuracy checks run during training, on the final build and after stripping. Floating-point semantics are preserved; no fast-math flag is used. Calendar authority comparison remains a separate forensic audit because some published authorities intentionally disagree.
+It declares `Replaces: infiltrator-calendar-resources` to transfer the existing module. There are no maintainer scripts or runtime package requirements. Common remains a pinned build input.
 
-The native package has version `VERSION+native1`; the generic release uses `VERSION`. Both own only `/System/Resources/Clocks/Standard 12-Hour Clock.so` and passive documentation under `/System/Resources/Documentation/Clock-Standard-12.pdf`. No installer scripts, training code or source archive are installed. Debian package metadata records source revision, flags, PGO, package identity and the installed module's SHA-256. Runtime dependencies include the actual minimum GLIBC symbol version, GLib where needed, and an ICU 72–81 alternative for ICU-backed formatting.
+| Command | Result |
+| --- | --- |
+| `make deb` | Portable amd64, GCC -O2, generic tuning and LTO |
+| `make native-deb` | Native CPU, -O3, LTO and profile feedback, version suffix +native1 |
+| `make release` | Portable package and text-only network installer in an empty dist directory |
 
-`Replaces: infiltrator-calendar-resources` permits dpkg to transfer this provider's existing path from the old combined package without deleting the other providers. Removing this package removes its own module; removing a consumer does not. Reinstalling the legacy combined package is not the independent upgrade path; InfiltratorOS now installs the independent providers. Common's source implementation is preserved.
+The installer accepts `--profile aggressive` (default), `--profile native` (local tuning without PGO) and `--profile portable`. Native and aggressive packages share the +native1 convention. The aggressive build instruments a separate training executable, exercises 172,800 callbacks and requires measured profile data. The same provider object path is recompiled with feedback for the final link.
 
-The release workflow installs and tests the exact native `.run` on Ubuntu 24.04, qualifies the two uploaded artifacts, stages a draft release, verifies every remotely uploaded byte, and publishes that draft. Published releases are immutable; product changes require advancing `VERSION`. A rerun for a superseded main commit does not publish.
+The installer fetches the exact provider commit and checks its Common submodule URL and gitlink. It verifies both checkouts and version. The native download therefore requires network access. The installed module is offline.
 
-## Two-file native delivery
+```sh
+bash clock-standard-12-1.0.14-native-installer.run --build-only --output ./packages
+```
 
-Only .so and its illustrated PDF are installed. Native optimisation, source
-revision and checksums reside in Debian X-Infiltrator package metadata.
+Build-only requires the toolchain to be present. A normal install can provision missing build tools through apt and install the resulting package through sudo. The OS installation worker may pass `--system-package-mode`. Use `--jobs N` to override build parallelism.
+
+CI qualifies the portable archive, runs the exact downloader in build-only mode and verifies the native archive. Only main can publish. Common's existing publication helper verifies the upload contract and refuses to replace an unrelated tag or an already published release.

@@ -1,42 +1,19 @@
-# Standard 12-Hour Clock — computational and historical model
+# Civil time model
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `standard-12` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Standard 12-Hour Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Standard 12-Hour Clock.so` |
+The input domain is every signed 64-bit Unix microsecond instant and signed 32-bit offset in seconds. Use the caller's offset including daylight saving. The clock does not infer zone rules, historical clock conventions, leap seconds or geography.
 
-## Maintained model
+## Reading
 
-Explicit locale-sensitive 12-hour conventional civil-clock formatting over the representable instant domain.
+Common reduces the instant and offset modulo a day before combining them. This prevents overflow at either end of the signed range. The resulting phase is between 0 and 86,399,999,999 microseconds. Discard the fraction of the current second. For whole seconds since local midnight, compute the 24-hour value by division by 3,600. The dial hour is `1 + (h + 11) % 12`. The period changes at hour 12. Omitted seconds never round minutes up.
 
-## Historical scope / fidelity limitation
+## Delay
 
-**Implemented interpretation:** Conventional 12-hour clock.
+The next visible boundary is strictly in the future. For an interval of I milliseconds and elapsed fraction E in milliseconds, the required delay is `I - floor(E)`. This is exactly the ceiling of the remaining duration, so the timer never fires early because of truncation. The delay ranges from 1 to 1,000 ms with seconds or 1 to 60,000 ms without.
 
-**Fidelity boundary:** Uses modern UTC-offset civil time, not reconstructed historical local clock standards.
+Offsets are whole seconds. The second boundary is therefore independent of the offset, as is the minute boundary for offsets divisible by 60. Those cases use a signed remainder made nonnegative before division. Sub-minute offsets in minute mode use Common's local phase. Neither path adds the offset directly to an extreme instant. The caller should refresh when the civil offset or system time changes.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Period catalogue
 
-## Observable behaviour
+The [42 rules](../src/periods.hpp) match case-insensitive two- or three-letter languages with an optional immediately following two- or three-letter territory. A hyphen or underscore separates components. Codeset and modifier suffixes never select a byte encoding. A regional match takes precedence over a language default, then AM/PM. Script and modifier variants do not have separate rules. The `nan` rule uses the Latin wording recorded for `nan_TW@latin`.
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The `ja` and `zh` prefixes touch the first digit horizontally. Others follow a space. Vertical layouts place each field on its own line. Numbers use ASCII digits. The catalogue intentionally stays identical across machines. Its coverage is finite. It does not automatically pick up new operating-system translations. Empty labels would make noon and midnight indistinguishable, so Breton uses visible AM/PM.
