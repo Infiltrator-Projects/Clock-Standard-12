@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "provider": "standard-12",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "baseline": "78c1788581126e1d3f2eae76615d14997c9da4c1",
   "common": "d86d4861c71677421f9e2ce2eb9899d02f3164ed",
   "environment": "Debian 13, x86-64, Xeon Platinum 8573C, GCC 14.2, glibc 2.41",
@@ -120,5 +120,10 @@
         ]
       }
     }
+  },
+  "base_commit": "cf8b193ba68e4977feb9d01c9dbaf04cc6dd5764",
+  "identical_1_0_13_and_1_0_14_local_module_sha256": {
+    "portable": "19f0b466bf932d07664f65a08a747a9ff74f640ad396bc498403a3ef42ea160c",
+    "aggressive": "017f16d4026fe96cb48ed220119149c280cb78d266b270a4ec0a09b9e3d74248"
   }
 }

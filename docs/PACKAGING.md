@@ -5,7 +5,7 @@ The package `infiltrator-clock-standard-12` owns exactly two files.
 - `/System/Resources/Clocks/Standard 12-Hour Clock.so`
 - `/System/Resources/Documentation/Clock-Standard-12.pdf`
 
-It declares `Replaces: infiltrator-calendar-resources` to transfer the existing module. There are no maintainer scripts or runtime package requirements. Common remains a pinned build input.
+It declares `Replaces: infiltrator-calendar-resources` to transfer the existing module. There are no maintainer scripts or runtime package requirements. Both packages are checked for ICU dependencies and embedded ICU loader names. Common remains a pinned build input.
 
 | Command | Result |
 | --- | --- |
@@ -18,7 +18,7 @@ The installer accepts `--profile aggressive` (default), `--profile native` (loca
 The installer fetches the exact provider commit and checks its Common submodule URL and gitlink. It verifies both checkouts and version. The native download therefore requires network access. The installed module is offline.
 
 ```sh
-bash clock-standard-12-1.0.14-native-installer.run --build-only --output ./packages
+bash clock-standard-12-1.0.15-native-installer.run --build-only --output ./packages
 ```
 
 Build-only requires the toolchain to be present. A normal install can provision missing build tools through apt and install the resulting package through sudo. The OS installation worker may pass `--system-package-mode`. Use `--jobs N` to override build parallelism.

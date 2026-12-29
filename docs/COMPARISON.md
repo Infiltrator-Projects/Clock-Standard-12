@@ -1,6 +1,8 @@
-# What changed in 1.0.14
+# What changed in 1.0.15
 
 The trial compared rebuilt [1.0.13](https://github.com/Infiltrator-Projects/Clock-Standard-12/tree/78c1788581126e1d3f2eae76615d14997c9da4c1) and the C++20 provider using the same Common revision and host. Both gave the same civil times and delays. The largest improvement was a consistent, readable AM/PM label for each tested language.
+
+The [1.0.14 release](https://github.com/Infiltrator-Projects/Clock-Standard-12/commit/cf8b193ba68e4977feb9d01c9dbaf04cc6dd5764) changed the ICU checks, documentation and package version during this comparison. I rebuilt both profiles from that commit. The stripped modules were byte-for-byte identical to their 1.0.13 counterparts on this host. The comparison therefore applies to the code on 1.0.14 as well. The candidate retains the ICU checks on both packages.
 
 ## Correctness and installed footprint
 
@@ -18,7 +20,7 @@ The trial compared rebuilt [1.0.13](https://github.com/Infiltrator-Projects/Cloc
 
 The two locale rows overlap. In 1.0.13 there were 128 refused calls, eight incorrect Latin-script Southern Min labels, and 16 accepted Breton readings with invisible labels. The earlier host comparison counted only the first 136 issues. The new acceptance rule also requires visible, distinct periods. The original returned exactly the host's space character for Breton. The C++20 provider deliberately supplies AM/PM in this case. The host comparison and the fixed reference tests answer different questions.
 
-The byte totals cover file contents, excluding filesystem allocation and package metadata. Compression can move in either direction. The two native trial archives measured 7,492 and 7,512 bytes respectively, a 20-byte increase in that build.
+The byte totals cover file contents, excluding filesystem allocation and package metadata. Compression can move in either direction. In the initial comparison the native trial archives measured 7,492 and 7,512 bytes, a 20-byte increase. Debian control data and compression vary between commits. These archive sizes are specific to the trial.
 
 ## Performance on the review host
 

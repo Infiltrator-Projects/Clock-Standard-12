@@ -19,5 +19,17 @@ dpkg-deb -R "$deb" "$work"
 [[ $(find "$work/DEBIAN" -mindepth 1 -printf '%P\n') == control ]]
 so="$work/System/Resources/Clocks/$name.so"
 bash tools/check-elf.sh "$so"
+# Keep the 1.0.14 ICU check, including strings that a dynamic loader
+# could use even in the absence of a DT_NEEDED record.
+{
+    dpkg-deb -f "$deb" Depends Pre-Depends
+    readelf -dW "$so"
+    strings -a "$so"
+} > "$work/dependencies"
+if grep -Ei 'libicu|icu-i18n|ucal_open|udat_format' "$work/dependencies"; then
+    echo "Unexpected ICU reference in $deb" >&2
+    exit 1
+fi
+echo "Verified clock without ICU in $(basename "$deb")"
 "$contract" "$so"
 printf 'Package passed, %s, no runtime packages required\n' "$profile"

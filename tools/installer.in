@@ -36,7 +36,7 @@ elif ((EUID == 0 && !system)); then
 fi
 admin=()
 if ((EUID != 0 && !build_only)); then admin=(sudo --); fi
-required=(git gcc g++ make readelf nm strip dpkg dpkg-deb sha256sum)
+required=(git gcc g++ make readelf nm strip strings dpkg dpkg-deb sha256sum)
 missing=()
 for tool in "${required[@]}"; do command -v "$tool" >/dev/null || missing+=("$tool"); done
 if ((${#missing[@]})); then
