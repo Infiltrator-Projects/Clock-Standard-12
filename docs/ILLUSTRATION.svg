@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="595pt" height="842pt" viewBox="0 0 595 842" font-family="Liberation Sans"
+     font-weight="bold" text-anchor="middle">
+  <title>Reading the 12-hour dial</title>
+  <desc>At 18:45:09 the dial reads 6:45:09 PM. Midnight is 12 AM and noon is 12 PM.</desc>
+  <defs>
+    <path id="tick" d="M0,-34 V-30" stroke="#546f89" stroke-width="1.6" stroke-linecap="round"/>
+    <g id="quarter"><use xlink:href="#tick"/><use xlink:href="#tick" transform="rotate(30)"/>
+      <use xlink:href="#tick" transform="rotate(60)"/></g>
+  </defs>
+  <g transform="translate(492 254)">
+    <circle r="44" fill="#e9f1f7"/>
+    <circle r="38" fill="#fff" stroke="#20334e" stroke-width="2"/>
+    <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+    <g stroke-linecap="round">
+      <path d="M0,0 V-18" stroke="#20334e" stroke-width="4.1" transform="rotate(202.575)"/>
+      <path d="M0,0 V-27" stroke="#20334e" stroke-width="2.6" transform="rotate(270.9)"/>
+      <path d="M0,5 V-31" stroke="#c0521c" stroke-width="1.3" transform="rotate(54)"/>
+    </g>
+    <circle r="3" fill="#c0521c"/>
+    <text y="60" font-size="11" fill="#20334e">6:45:09 PM</text>
+  </g>
+  <rect x="55" y="696" width="485" height="81" fill="#20334e"/>
+  <path d="M216.5,709 V764 M378.5,709 V764" fill="none" stroke="#4b627b"/>
+  <g fill="#cfdeed" font-size="9.5" letter-spacing=".8">
+    <text x="136" y="716">MIDNIGHT</text><text x="297" y="716">NOON</text>
+    <text x="459" y="716">EVENING</text>
+  </g>
+  <g font-size="18" fill="#fff">
+    <text x="136" y="741">12:00 AM</text><text x="297" y="741">12:00 PM</text>
+    <text x="459" y="741">6:45 PM</text>
+  </g>
+  <g font-size="11.5" fill="#8ce8e0">
+    <text x="136" y="762">00:00</text><text x="297" y="762">12:00</text>
+    <text x="459" y="762">18:45</text>
+  </g>
+</svg>

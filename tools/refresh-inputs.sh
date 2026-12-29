@@ -6,4 +6,4 @@ cd "$(dirname "$0")/.."
 export LC_ALL=C
 sha256sum Makefile SOURCE-MANIFEST.json docs/GUIDE.json docs/GUIDE.pdf \
     tests/accuracy-cases.json{,.args} tests/reference-cases.json{,.args} > docs/RELEASE.sha256
-sha256sum src/*.hpp src/*.cpp exports.map VERSION tests/periods.tsv tests/*.cpp tools/*.sh tools/installer.in > docs/PROVIDER.sha256
+sha256sum src/*.hpp src/*.cpp exports.map VERSION tests/periods.tsv tests/*.cpp docs/ILLUSTRATION.svg docs/render-guide.sh tools/*.sh tools/installer.in > docs/PROVIDER.sha256

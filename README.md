@@ -36,6 +36,10 @@ Build from a clean committed tree. `make deb` builds portable amd64. `make nativ
 
 The installer checks the exact provider and Common revisions before building. Use `--build-only --output DIRECTORY` to produce and check a local package without installing it. [Build profiles and installation](docs/PACKAGING.md).
 
+## Illustrated manual
+
+The pinned Common renderer generates the manual from [GUIDE.json](docs/GUIDE.json). The [illustration](docs/ILLUSTRATION.svg) shows midnight, noon and the dial at 6:45:09 PM. Both packages include the same reviewed [PDF](docs/GUIDE.pdf). The [authoring tools](docs/PACKAGING.md#regenerating-the-manual) are only needed to edit the guide.
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).

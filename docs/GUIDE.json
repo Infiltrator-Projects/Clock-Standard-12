@@ -1,13 +1,13 @@
 {
   "title": "Standard 12-Hour Clock",
-  "intro": "Read local time in two 12-hour periods, with optional seconds.",
-  "structure": "Midnight starts at 12:00 AM. Noon starts at 12:00 PM. In vertical mode each field occupies its own line.",
-  "example": "18:45:09 reads as 6:45:09 PM. Hiding seconds gives 6:45 PM until the next minute.",
-  "history": "This resource implements the modern conventional 12-hour civil clock.",
-  "model": "The application supplies the instant and civil UTC offset. Japanese and Chinese period labels precede the time. Other labels follow. The clock changes at the next visible second or minute.",
-  "limits": "Built-in UTF-8 labels are independent of the host. If no label is available, the clock uses AM or PM. No location, network access or historical time-zone reconstruction is required.",
+  "intro": "Read local time as two 12-hour periods. AM runs from midnight to noon. PM runs from noon to midnight.",
+  "structure": "The hour runs from 1 to 12. Minutes and seconds use two digits. Vertical mode puts each field on its own line.",
+  "example": "At 18:45:09 the clock shows 6:45:09 PM. Hide seconds and it shows 6:45 PM until 6:46 PM.",
+  "history": "The hour hand circles a 12-hour dial twice each day. The period label tells you which half of the day you are reading.",
+  "model": "The application supplies local time through a UTC offset, including daylight saving. The display changes on the next second or minute.",
+  "limits": "Japanese and Chinese put the period first. Other languages put it last. The clock uses AM and PM when it has no local labels.",
   "sources": [
-    "https://github.com/Infiltrator-Projects/Clock-Standard-12/blob/main/docs/MODEL.md",
-    "https://github.com/Infiltrator-Projects/Clock-Standard-12/blob/main/src/periods.hpp"
+    "Clock-Standard-12, docs/MODEL.md",
+    "Language and region labels, src/periods.hpp"
   ]
 }
