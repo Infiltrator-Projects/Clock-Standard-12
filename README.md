@@ -4,6 +4,7 @@ A twelve-hour clock reuses the same numeral before and after noon. The day-perio
 
 The InfiltratorOS clock resource `standard-12` implements the rules in the [Standard 12-Hour Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
