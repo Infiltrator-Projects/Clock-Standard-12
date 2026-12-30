@@ -1,3 +1,5 @@
+> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+
 # What changed in 1.0.15
 
 The trial compared rebuilt [1.0.13](https://github.com/Infiltrator-Projects/Clock-Standard-12/tree/78c1788581126e1d3f2eae76615d14997c9da4c1) and the C++20 provider using the same Common revision and host. Both gave the same civil times and delays. The largest improvement was a consistent, readable AM/PM label for each tested language.

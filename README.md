@@ -1,45 +1,27 @@
 # Standard 12-Hour Clock
 
-An InfiltratorOS clock resource for explicit 12-hour local civil time. The application supplies the instant and UTC offset. The module formats a reading and calculates when that reading will change.
+A twelve-hour clock reuses the same numeral before and after noon. The day-period marker resolves the ambiguity. Ante meridiem precedes noon and post meridiem follows it. Conventions for exactly twelve require special care in software and printed schedules.
 
-| | |
-| --- | --- |
-| Stable ID | `standard-12` |
-| ABI | Common clock provider v1, two C entry points |
-| Implementation | C++20, fixed storage, integer time arithmetic |
-| Installed module | `/System/Resources/Clocks/Standard 12-Hour Clock.so` |
-| Installed guide | `/System/Resources/Documentation/Clock-Standard-12.pdf` |
+The InfiltratorOS clock resource `standard-12` implements the [Standard 12-Hour Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-At local 18:45:09 the English reading is **6:45:09 PM**, or **6:45 PM** when seconds are hidden. Japanese reads **午後6:45:09**. Midnight is **12:00 AM** and noon is **12:00 PM**. The generic OS-following setting `standard` remains separate.
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-[Illustrated guide](docs/GUIDE.pdf) · [Comparison with 1.0.13](docs/COMPARISON.md) · [Engineering index](docs/README.md)
+## Build and verify
 
-## Runtime
-
-The installed module has no dynamic library dependencies or imported symbols. It reads no locale files, starts no threads, allocates no heap storage and requires no coordinates or network access. It runs inside a compatible application. Its built-in period catalogue is versioned with the source. Unrecognised languages receive AM/PM.
-
-## Build and check
-
-Use Linux, GNU Make, Bash, matching GCC and G++ with C++20 and LTO support, Git, binutils and standard Debian build tools. Common 1.19.98 is a **build input** pinned by the submodule. The provider links the civil time helper statically. Test executables run in the host development environment.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
-git submodule update --init --depth 1 -- common
-make -j4 check
-make -j4 sanitise
+make -j2
+make check
+make audit-authorities
+make sanitise
 ```
 
-The default target produces `build/Standard 12-Hour Clock.so`. Both `make check` and `make verify` run the original 164 fixtures, the civil clock comparison, period catalogue tests, error checks, concurrency checks and ELF inspection. [Reproduce the checks](docs/VALIDATION.md).
+The portable resource is `build/Standard 12-Hour Clock.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-## Packages
+## Model boundary
 
-Build from a clean committed tree. `make deb` builds portable amd64. `make native-deb` builds for this CPU using measured two-pass PGO. `make release` requires an empty `dist/` and produces the portable Debian package and a source-fetching native installer. No make target installs into the host system.
-
-The installer checks the exact provider and Common revisions before building. Use `--build-only --output DIRECTORY` to produce and check a local package without installing it. [Build profiles and installation](docs/PACKAGING.md).
-
-## Illustrated manual
-
-The pinned Common renderer generates the manual from [GUIDE.json](docs/GUIDE.json). The [illustration](docs/ILLUSTRATION.svg) shows midnight, noon and the dial at 6:45:09 PM. Both packages include the same reviewed [PDF](docs/GUIDE.pdf). The [authoring tools](docs/PACKAGING.md#regenerating-the-manual) are only needed to edit the guide.
-
-## Licence
-
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+This is a wall reading for the supplied offset. The calling system resolves the zone at the instant and handles forward gaps and repeated hours. Two instants can have the same face during a rollback. A time string alone cannot identify the original instant.

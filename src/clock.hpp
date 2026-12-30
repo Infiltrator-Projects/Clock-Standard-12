@@ -2,17 +2,17 @@
 #pragma once
 
 #include <cstdint>
-#include <infiltratr/temporal.h>
+
 
 namespace clock12 {
 
-// Common reduces the instant and the supplied civil offset separately.
-// Adding offset * 1'000'000 directly to an extreme instant could overflow.
+// Reduce before adding the offset to keep all intermediates in range.
 [[nodiscard]] inline std::uint64_t local_phase(std::int64_t us,
                                                 std::int32_t offset) noexcept
 {
-    return static_cast<std::uint64_t>(
-        infiltratr_temporal_local_microseconds_of_day(us, offset));
+    constexpr std::int64_t day = 86400000000LL;
+    const auto local = us % day + 1000000LL * offset;
+    return static_cast<std::uint64_t>((local % day + day) % day);
 }
 
 struct Face {

@@ -1,25 +1,17 @@
-# Architecture
+# Standard 12-Hour Clock · architecture
 
-The two entry points in [provider.cpp](../src/provider.cpp) expose immutable metadata and an immutable operation table. Common discovers the module by ID. The public ABI uses C linkage. No C++ object, exception or allocation crosses it.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-| Owner | Responsibility |
-| --- | --- |
-| Application | Instant, civil UTC offset including daylight saving, language, layout, timer and repaint |
-| Existing Common interface | Discovery, ABI definitions, local day phase and validation in the consuming application |
-| [Clock](../src/clock.hpp) | Convert phase to hour, minute, second and half-day. Compute next visible delay |
-| [Period catalogue](../src/periods.hpp) | Match language and territory to UTF-8 text and placement |
-| [Formatter](../src/format.hpp) | Preflight capacity and write complete readings to the caller's span |
+## Provider interface
 
-## Why the module can stand alone
+The module is `Standard 12-Hour Clock.so`. Its stable identifier is `standard-12`. The precise C declarations are included in [the interface snapshot](../interface/infiltratr/temporal_clock_resource.h) and the [resource metadata header](../interface/infiltratr/temporal_resource.h), taken from Common commit `d86d4861c71677421f9e2ce2eb9899d02f3164ed`. Common supplies declarations. The published temporal provider ABI is version 1. Common’s filesystem version number is independent of this contract.
 
-The unchanged Common submodule supplies headers and a static archive at build time. Link-time optimisation and section collection keep only reachable code. No default runtime is linked into the module. [ELF verification](../tools/check-elf.sh) rejects library dependencies, imports, startup or teardown code and accidental public exports. The separate host tests and training executable can use runtime services.
+Export exactly `infiltratr_temporal_resource_metadata_v1` and `infiltratr_temporal_clock_provider_v1` with C linkage. Both functions take no arguments and return pointers to immutable, process-lifetime tables. Use the native structure sizes including padding and ABI number 1. The metadata kind is 2. Set ID, exact display name `Standard 12-Hour Clock` and the flags below. Use the same ID in the callback table. Apply the CLOCK_RESOURCE_1 symbol version.
 
-## Fixed storage and concurrency
+The metadata flags in order are supports_seconds=true, requires_latitude=false and requires_longitude=false. A fine setting can mean an extra subdivision rather than an SI second. Pass finite coordinate placeholders even for unused fields. For required coordinates enforce −90…90 degrees latitude and −180…180 degrees longitude, inclusive. Refuse missing required coordinates. A valid location with no crossing follows the unavailable rule. An invalid input reports failure.
 
-The compiler builds a sorted key index and a single byte pool. Each entry stores offsets and byte counts, avoiding a table of relocatable string pointers. Lookup reads a bounded tag prefix. The formatter computes the exact number of bytes from the fields, separators and label before writing. Every failure precedes the first output store. On success the length excludes the final NUL. Calls share only constant data.
+The clock table stores size, version, clock ID, format and next_tick. Format takes self, locale, U, Z, fine, vertical, latitude, longitude, destination, capacity and optional length. Next_tick takes self, U, Z, fine, latitude, longitude and the output address of an unsigned 32-bit millisecond delay. Layout does not affect the timer. Keep computations re-entrant.
 
-A null destination, missing callback context, zero capacity, non-finite coordinates or insufficient space fails explicitly. Finite coordinate values do not affect the reading. The optional length may be null. A failed delay leaves its destination unchanged.
+### Buffer and failure contract
 
-## Incremental builds
-
-Make tracks the actual filename including spaces. The Common sub-build evaluates its own dependencies on every invocation. A profile, tool or flag change updates the options stamp and rebuilds both sides. The stamp records configuration only. A missing shared object always relinks.
+A successful text return writes UTF-8, one NUL terminator and, if requested, the byte count excluding that terminator. Compute the entire length before writing. For a label requiring n bytes, n bytes of storage must fail and n+1 must succeed. Leave all outputs, lengths and guard bytes untouched on failure. Use caller-owned storage and avoid exceptions across the C boundary. Reject missing mandatory output pointers and guard arithmetic before committing results.
