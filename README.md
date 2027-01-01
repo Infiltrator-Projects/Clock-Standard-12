@@ -2,9 +2,9 @@
 
 A twelve-hour clock reuses the same numeral before and after noon. The day-period marker resolves the ambiguity. Ante meridiem precedes noon and post meridiem follows it. Conventions for exactly twelve require special care in software and printed schedules.
 
-The InfiltratorOS clock resource `standard-12` implements the rules in the [Standard 12-Hour Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS clock resource `standard-12` implements the rules in the [Standard 12-Hour Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
