@@ -32,7 +32,7 @@
   ],
   "runtime_dependencies": [],
   "installed_files": [
-    "/System/Resources/Clocks/Standard 12-Hour Clock.so",
-    "/System/Resources/Documentation/Clock-Standard-12.pdf"
+    "/System/Libraries/Clocks/Standard 12-Hour.so",
+    "/System/Resources/Manuals/Clocks/Standard 12-Hour.pdf"
   ]
 }
